@@ -1,0 +1,114 @@
+.admin-login-wrap {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+.admin-login-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(11, 36, 71, 0.06);
+  padding: 32px 30px 28px;
+  width: 360px;
+  max-width: 100%;
+  text-align: center;
+}
+.admin-login-card .logo-mark { display: block; margin: 0 auto 18px; }
+.admin-login-card h1 {
+  margin: 0 0 20px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--xentral-dark);
+}
+.admin-login-form { text-align: left; }
+.admin-login-error {
+  background: #fdecef;
+  color: #d1435b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  margin: 0 0 16px;
+}
+.admin-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+.admin-header-text { flex: 1; min-width: 0; }
+.admin-logout-btn { flex-shrink: 0; margin-top: 2px; }
+
+/* Auf-/zuklappbare Zeile für die Textbearbeitung, analog zum Frontend. */
+tr.admin-row { cursor: pointer; }
+tr.admin-row.open .chevron { transform: rotate(90deg); }
+
+.admin-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 22px;
+  padding: 6px 4px 4px;
+}
+.admin-edit-field { display: flex; flex-direction: column; }
+.admin-edit-sublabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin: 10px 0 6px;
+}
+.admin-edit-field .admin-edit-sublabel:first-of-type { margin-top: 0; }
+.admin-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  color: var(--text);
+}
+.admin-text-input:focus { outline: none; border-color: var(--xentral-teal); }
+
+/* Minimaler WYSIWYG-Editor (contenteditable + execCommand), keine externe
+   Bibliothek nötig: Fett, Kursiv, Aufzählung, Nummerierung, Format entfernen. */
+.rte-toolbar {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.rte-toolbar button {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-size: 0.8rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.rte-toolbar button:hover { background: var(--tag-bg); border-color: var(--xentral-indigo); color: var(--xentral-indigo); }
+.rte-editor {
+  flex: 1;
+  min-height: 90px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: #fff;
+  overflow-y: auto;
+}
+.rte-editor:focus { outline: none; border-color: var(--xentral-teal); }
+.rte-editor ul, .rte-editor ol { margin: 6px 0; padding-left: 22px; }
+
+.admin-edit-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 4px;
+}
+.admin-save-btn { width: auto; padding: 9px 22px; }

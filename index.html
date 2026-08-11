@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xentral Customizings Bibliothek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://xentral.com/favicon.ico">
+<link rel="stylesheet" href="xentral.css">
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="logo-row">
+      <img class="logo-mark" src="xentral-logo.png" alt="Xentral" height="32">
+    </div>
+    <h1>Xentral Customizings Bibliothek</h1>
+    <p>Für weitere Details zum jeweiligen Customizing, kann jede Zeile per Klick erweitert werden.</p>
+  </div>
+</header>
+
+<main>
+  <div class="toolbar">
+    <input type="text" id="search" placeholder="Suchen nach Titel, Typ oder Richtung (z. B. Shopware, Connect, Xentral, Bericht) …">
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:32px"></th>
+          <th style="width:50px">ID</th>
+          <th style="width:140px">Typ/Richtung</th>
+          <th style="width:200px">Titel/Autor</th>
+          <th>Funktionsbeschreibung</th>
+          <th style="width:110px">Links</th>
+          <th style="width:120px">Kostenpflichtig</th>
+          <th style="width:110px">Preis</th>
+        </tr>
+        <tr class="filter-row">
+          <th></th>
+          <th></th>
+          <th><input type="text" class="col-filter" id="filterTyp" placeholder="Filtern …"></th>
+          <th><input type="text" class="col-filter" id="filterTitel" placeholder="Filtern …"></th>
+          <th><input type="text" class="col-filter" id="filterFunktion" placeholder="Filtern …"></th>
+          <th>
+            <select class="col-filter" id="filterLinks">
+              <option value="all">Alle</option>
+              <option value="productive">Mit Productive</option>
+              <option value="zendesk">Mit Zendesk</option>
+              <option value="none">Ohne Links</option>
+            </select>
+          </th>
+          <th>
+            <select class="col-filter" id="filterKostenpflichtig">
+              <option value="all">Alle</option>
+              <option value="yes">Ja</option>
+              <option value="no">Nein</option>
+            </select>
+          </th>
+          <th>
+            <select class="col-filter" id="filterPreis">
+              <option value="all">Alle</option>
+              <option value="yes">Mit Preis</option>
+              <option value="no">Ohne Preis</option>
+            </select>
+          </th>
+        </tr>
+      </thead>
+      <tbody id="flows-body"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>Interne Dokumentation für Business, Sales &amp; Presales · Xentral ERP Software GmbH</footer>
+
+<div class="modal-overlay hidden" id="bestellungOverlay" onclick="if (event.target === this) closeBestellungModal();">
+  <div class="modal-box">
+    <button type="button" class="modal-close" onclick="closeBestellungModal()" aria-label="Schließen">✕</button>
+    <h2 class="modal-title">Bestellung</h2>
+    <div class="modal-field">
+      <label for="bestellungKunde">Instanz <span class="required-mark">*</span></label>
+      <input type="text" id="bestellungKunde" placeholder="https://65f8490f83850.xentral.biz/" required oninput="this.classList.remove('invalid')">
+    </div>
+    <div class="modal-field autocomplete-wrap">
+      <label for="bestellungKundenname">Kundenname <span class="required-mark">*</span></label>
+      <input type="text" id="bestellungKundenname" placeholder="Kundenname eingeben" autocomplete="off" required oninput="onKundennameInput(this); this.classList.remove('invalid');">
+      <div class="autocomplete-list hidden" id="bestellungSuggestions"></div>
+    </div>
+    <div class="modal-field">
+      <label for="bestellungZendeskLink">Zendesk Link</label>
+      <input type="text" id="bestellungZendeskLink" placeholder="https://xentral.zendesk.com/agent/tickets/…">
+    </div>
+    <button type="button" class="modal-submit" onclick="onBestellungSubmit()">Ticket erstellen</button>
+  </div>
+</div>
+
+<script src="xentral.js"></script>
+
+</body>
+</html>
